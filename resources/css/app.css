@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand: #0F2573;
+    --color-brand-dark: #1B3A9E;
+    --color-brand-mid: #1E3FA3;
+    --color-brand-light: #E8ECF8;
+
+    --color-soft: #EEF2FF;
+    --color-mist: #DCE5FF;
+    --color-sky: #C7D3F5;
+    --color-surface: #F6F8FD;
+    --color-tint: #F3F5FB;
+    --color-line: #EAEDF6;
+    --color-field: #C9CFE3;
+
+    --color-ink: #1A1A2E;
+    --color-ink-2: #3A4466;
+    --color-muted: #5B6380;
+    --color-danger: #B42318;
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex h-9 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-brand bg-white px-4 text-[13px] font-semibold text-brand transition hover:bg-soft;
+    }
+    .btn-primary {
+        @apply bg-brand text-white hover:bg-brand-dark;
+    }
+    .btn-sm {
+        @apply h-7 border-field px-3 text-xs hover:border-brand;
+    }
+
+    .field {
+        @apply flex flex-col gap-1.5 text-xs font-semibold;
+    }
+    .input {
+        @apply h-9 w-full rounded-[10px] border border-field bg-white px-3 text-[13px] font-normal outline-none transition focus:border-brand focus:ring-[3px] focus:ring-mist;
+    }
+    .input-error {
+        @apply border-2 border-danger;
+    }
+    .error-text {
+        @apply text-xs font-medium text-danger;
+    }
+
+    .pill {
+        @apply inline-block rounded-full px-3 py-[3px] text-[11px] font-semibold;
+    }
+
+    .pg {
+        @apply inline-flex h-8 w-8 items-center justify-center rounded-full border border-field bg-white text-[13px] font-semibold text-brand transition hover:bg-soft;
+    }
+    .pg-on {
+        @apply border-brand bg-brand text-white hover:bg-brand;
+    }
+}
+@layer components {
+    .wrap {
+        @apply mx-auto w-full max-w-[1200px] px-6;
+    }
+    .eyebrow {
+        @apply inline-block rounded-full bg-soft px-2.5 py-[3px] text-[11px] font-bold tracking-[.06em] text-brand;
+    }
+    .nav-link {
+        @apply rounded-full px-3 py-1.5 text-[13px] font-medium text-ink-2 transition hover:bg-soft hover:text-brand;
+    }
+    .chip {
+        @apply inline-flex h-8 items-center rounded-full border border-field bg-white px-3.5 text-[13px] font-semibold transition hover:border-brand;
+    }
+    .chip-on {
+        @apply border-brand bg-brand text-white;
+    }
+    .ad {
+        @apply inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand text-lg text-white transition hover:rotate-90 hover:scale-110 hover:bg-brand-dark;
+    }
+    .float-card {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 168px;
+        padding: 10px;
+        border-radius: 18px;
+        background: #fff;
+        color: var(--color-ink);
+        font-size: 12px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+        transform: rotate(var(--r));
+        transition: transform 0.3s;
+    }
+    .float-card:hover {
+        transform: rotate(0) translateY(-8px) scale(1.05);
+        z-index: 3;
+    }
+    .marquee {
+        display: flex;
+        gap: 40px;
+        width: max-content;
+        padding-right: 40px;
+        animation: marquee 22s linear infinite;
+    }
+}
+
+@keyframes marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee {
+        animation: none;
+    }
+}
